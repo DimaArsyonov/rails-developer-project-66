@@ -1,10 +1,28 @@
 en:
+  date:
+    abbr_month_names: [~, "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    month_names: [~, "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  time:
+    formats:
+      default: "%d.%m.%Y %H:%M"
+      short: "%-d %b, %H:%M"
+      long: "%-d %B %Y, %H:%M"
+  repository_checks:
+    states:
+      created: "Created"
+      cloning: "Cloning"
+      checking: "Checking"
+      finished: "Finished"
+      failed: "Failed"
   concerns:
     auth:
       must_be_logged_in: "You must be logged in to access this section"
       must_be_admin: "You must be an administrator to access this section"
       must_be_authorized_user: "You are not authorized to perform this action"
   web:
+    repositories:
+      index:
+        must_be_logged_in: "You must be logged in to view repositories"
     welcome:
       index:
         hello_from_hexlet: "Hello from Hexlet!"

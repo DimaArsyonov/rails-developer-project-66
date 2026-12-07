@@ -1,10 +1,28 @@
 ru:
+  date:
+    abbr_month_names: [~, "Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"]
+    month_names: [~, "января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+  time:
+    formats:
+      default: "%d.%m.%Y %H:%M"
+      short: "%-d %b, %H:%M"
+      long: "%-d %B %Y, %H:%M"
+  repository_checks:
+    states:
+      created: "Создана"
+      cloning: "Клонирование"
+      checking: "Проверяется"
+      finished: "Завершена"
+      failed: "Ошибка"
   concerns:
     auth:
       must_be_logged_in: "Вы должны войти, чтобы получить доступ к этому разделу"
       must_be_admin: "Вы должны быть администратором, чтобы получить доступ к этому разделу"
       must_be_authorized_user: "Вы не авторизованы для выполнения этого действия"
   web:
+    repositories:
+      index:
+        must_be_logged_in: "Вы должны войти, чтобы просматривать репозитории"
     welcome:
       index:
         hello_from_hexlet: "Привет от Хекслета!"

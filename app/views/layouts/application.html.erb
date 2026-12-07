@@ -25,7 +25,7 @@
       <div class="flex w-fit gap-6 border-b border-gray-200 px-3 pb-2">
         <%= button_to 'Главная', root_path, class: 'text-lg font-medium text-black-700 hover:text-gray-900' %>
         <% if current_user %>
-          <%= button_to 'Репозитории', '#', class: 'text-lg font-medium text-black-700 hover:text-gray-900' %>
+          <%= link_to 'Репозитории', repositories_path, class: 'text-lg font-medium text-black-700 hover:text-gray-900' %>
           <%= button_to 'Выйти', logout_path, method: :delete, class: 'text-lg font-medium text-black-700 hover:text-gray-900' %>
         <% else %>
           <% Rails.configuration.x.auth_providers.each do |provider, provider_name| %>

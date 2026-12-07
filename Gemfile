@@ -27,9 +27,16 @@ gem 'jbuilder'
 # Use Redis adapter to run Action Cable in production
 # gem "redis", ">= 4.0.1"
 
+gem 'enumerize'
+
+gem 'octokit'
+
 # Authentication with GitHub
 gem 'omniauth-github'
 gem 'omniauth-rails_csrf_protection'
+
+gem 'aasm'
+gem 'dry-container'
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
@@ -52,6 +59,11 @@ group :development, :test do
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem 'brakeman', require: false
+
+  # minitest-power_assert
+  gem 'minitest-power_assert'
+
+  gem 'webmock'
 
   gem 'dotenv-rails'
 

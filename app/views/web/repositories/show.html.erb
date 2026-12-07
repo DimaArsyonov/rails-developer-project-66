@@ -1,0 +1,100 @@
+<main class="flex-shrink-0">
+  <div class="container mx-auto mt-12 px-4">
+    <div class="rounded-lg border border-gray-200 bg-white p-6 shadow">
+      <h1 class="mb-6 text-3xl font-bold">
+        <%= @repository.full_name %>
+      </h1>
+
+      <%= button_to 'Проверить',
+              repository_checks_path(@repository),
+              method: :post,
+              class: 'cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700' %>
+
+      <div class="space-y-3">
+        <p>
+          <span class="font-medium">Название:</span>
+          <%= @repository.name %>
+        </p>
+
+        <p>
+          <span class="font-medium">Язык:</span>
+          <%= @repository.language %>
+        </p>
+
+        <p>
+          <span class="font-medium">HTTPS:</span>
+          <%= @repository.clone_url %>
+        </p>
+
+        <p>
+          <span class="font-medium">SSH:</span>
+          <%= @repository.ssh_url %>
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <h2 class="mb-4 text-2xl font-bold">
+          Проверки
+        </h2>
+
+        <% if @checks.any? %>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-gray-200">
+                  <th class="px-2 py-3"></th>
+
+            <th class="px-2 py-3 font-semibold">
+              Статус
+            </th>
+
+            <th class="px-2 py-3 font-semibold">
+              ID коммита
+            </th>
+
+            <th class="px-2 py-3 font-semibold">
+              Проверка пройдена?
+            </th>
+
+            <th class="px-2 py-3 font-semibold">
+              Дата создания
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @checks.each do |check| %>
+            <tr class="border-b border-gray-100 even:bg-gray-50">
+              <td class="px-2 py-3">
+                <%= link_to check.id,
+                            repository_check_path(@repository, check),
+                            class: 'text-blue-600 hover:text-blue-800' %>
+              </td>
+
+              <td class="px-2 py-3">
+                <%= t("repository_checks.states.#{check.aasm_state}") %>
+              </td>
+
+              <td class="px-2 py-3">
+                <%= check.commit_id %>
+              </td>
+
+              <td class="px-2 py-3">
+                <%= check.passed %>
+              </td>
+
+              <td class="px-2 py-3">
+                <%= l(check.created_at, format: :short) %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="text-gray-500">
+      Проверок пока нет.
+    </p>
+  <% end %>
+</div>
+</main>

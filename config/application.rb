@@ -31,5 +31,7 @@ module RailsDeveloperProject66
     config.x.auth_providers = {
       github: 'Github'
     }
+
+    routes.default_url_options = { host: ENV.fetch('BASE_URL', nil) }
   end
 end

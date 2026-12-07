@@ -10,6 +10,8 @@ Rails.application.configure do
   # since you don't have to restart the web server when you make code changes.
   config.enable_reloading = true
 
+  config.hosts.clear
+
   # Do not eager load code on boot.
   config.eager_load = false
 
@@ -37,7 +39,20 @@ Rails.application.configure do
   config.active_storage.service = :local
 
   # Don't care if the mailer can't send.
-  config.action_mailer.raise_delivery_errors = false
+  config.action_mailer.raise_delivery_errors = true
+
+  # Common settings for mailer
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.perform_deliveries = true
+
+  config.action_mailer.smtp_settings = {
+    address: 'sandbox.smtp.mailtrap.io',
+    port: 2525,
+    user_name: ENV.fetch('MAILTRAP_USERNAME', nil),
+    password: ENV.fetch('MAILTRAP_PASSWORD', nil),
+    authentication: :plain,
+    enable_starttls_auto: true
+  }
 
   # Disable caching for Action Mailer templates even if Action Controller
   # caching is enabled.
