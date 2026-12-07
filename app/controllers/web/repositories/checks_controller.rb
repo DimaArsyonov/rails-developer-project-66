@@ -5,7 +5,7 @@ class Web::Repositories::ChecksController < Web::ApplicationController
   before_action :set_repository
 
   def show
-    @check = @repository.checks.find(params[:id])
+    @check = @repository.checks.find(params.expect(:id))
   end
 
   def create
