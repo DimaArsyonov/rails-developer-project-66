@@ -13,7 +13,7 @@ class Web::AuthController < Web::ApplicationController
 
     if user.save
       session[:user_id] = user.id
-      redirect_to root_path, notice: "#{t('.signed_in')} #{auth['provider']}!"
+      redirect_to root_path, notice: t('.signed_in', provider: auth['provider'])
     else
       redirect_to root_path, alert: t('.sign_in_failed')
     end

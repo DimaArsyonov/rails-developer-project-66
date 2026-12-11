@@ -5,19 +5,19 @@
         <%= @repository.full_name %>
       </h1>
 
-      <%= button_to 'Проверить',
+      <%= button_to t('.check'),
               repository_checks_path(@repository),
               method: :post,
               class: 'cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700' %>
 
       <div class="space-y-3">
         <p>
-          <span class="font-medium">Название:</span>
+          <span class="font-medium"> <%= t('.name') %> </span>
           <%= @repository.name %>
         </p>
 
         <p>
-          <span class="font-medium">Язык:</span>
+          <span class="font-medium"> <%= t('.language') %> </span>
           <%= @repository.language %>
         </p>
 
@@ -34,7 +34,7 @@
 
       <div class="mt-8">
         <h2 class="mb-4 text-2xl font-bold">
-          Проверки
+          <%= t('.checks') %>
         </h2>
 
         <% if @checks.any? %>
@@ -45,19 +45,19 @@
                   <th class="px-2 py-3"></th>
 
                   <th class="px-2 py-3 font-semibold">
-                    Статус
+                    <%= t('.status') %>
                   </th>
 
                   <th class="px-2 py-3 font-semibold">
-                    ID коммита
+                    <%= t('.commit_id') %>
                   </th>
 
                   <th class="px-2 py-3 font-semibold">
-                    Проверка пройдена?
+                    <%= t('.passed') %>
                   </th>
 
                   <th class="px-2 py-3 font-semibold">
-                    Дата создания
+                    <%= t('.created_at') %>
                   </th>
                 </tr>
               </thead>
@@ -93,7 +93,7 @@
           </div>
         <% else %>
           <p class="text-gray-500">
-            Проверок пока нет.
+            <%= t('.empty') %>
           </p>
         <% end %>
       </div>

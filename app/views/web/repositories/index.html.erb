@@ -3,10 +3,10 @@
     <div class="rounded-lg border border-gray-200 bg-white p-6 shadow">
       <div class="mb-6 flex items-center justify-between">
         <h1 class="text-3xl font-bold">
-          Репозитории
+          <%= t('.title') %>
         </h1>
 
-        <%= link_to 'Добавить',
+        <%= link_to t('.add'),
                     new_repository_path,
                     class: 'rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700' %>
       </div>
@@ -27,7 +27,7 @@
         </div>
       <% else %>
         <p class="text-gray-500">
-          Репозитории пока не добавлены.
+          <%= t('.empty') %>
         </p>
       <% end %>
     </div>

@@ -1,25 +1,25 @@
-<h1>Проверка репозитория не пройдена</h1>
-
-<p>Здравствуйте, <%= @user.nickname %>!</p>
+<h1><%= t('.title') %></h1>
 
 <p>
-  Репозиторий: <%= @repository.full_name %>
+  <%= t('.greeting', nickname: @user.nickname) %>
 </p>
 
 <p>
-  ID коммита: <%= @check.commit_id %>
+  <%= t('.repository', name: @repository.full_name) %>
 </p>
 
 <p>
-  <p>
-    <% if @check.failed? %>
-      Не удалось выполнить проверку репозитория.
-    <% else %>
-      Количество замечаний: <%= @check.offense_count %>
-    <% end %>
-  </p>
+  <%= t('.commit_id', commit_id: @check.commit_id) %>
 </p>
 
 <p>
-  <%= link_to 'Посмотреть результаты проверки', @check_url %>
+  <% if @check.failed? %>
+    <%= t('.failed') %>
+  <% else %>
+    <%= t('.offense_count', count: @check.offense_count) %>
+  <% end %>
+</p>
+
+<p>
+  <%= link_to t('.view_results'), @check_url %>
 </p>

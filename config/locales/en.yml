@@ -23,6 +23,35 @@ en:
     repositories:
       index:
         must_be_logged_in: "You must be logged in to view repositories"
+        title: "Repositories"
+        add: "Add"
+        empty: "No repositories added yet."
+      new:
+        title: "Add Repository"
+        repository: "Repository"
+        submit: "Create Repository"
+      show:
+        check: "Check"
+        name: "Name:"
+        language: "Language:"
+        checks: "Checks"
+        status: "Status"
+        commit_id: "Commit ID"
+        passed: "Passed?"
+        created_at: "Created At"
+        empty: "No checks yet."
+      checks:
+        show:
+          back: "Back to Repository"
+          title: "Check #%{id}"
+          created_at: "Created At"
+          status: "Status"
+          passed: "Passed"
+          offense_count: "Offense Count"
+          commit_id: "Commit ID"
+          message: "Message"
+          rule_id: "Rule ID"
+          location: "Line and Column"
     welcome:
       index:
         hello_from_hexlet: "Hello from Hexlet!"
@@ -31,11 +60,24 @@ en:
         analyzer_description: "A project that helps automatically track the quality of repositories on Github. It monitors changes and runs them through built-in analyzers. Then it generates reports and sends them to the user."
         analyzer_link: "Learn more"
     auth:
-      signed_in: "Signed in with"
+      signed_in: "Signed in with %{provider}!"
       sign_in_failed: "Failed to sign in"
       signed_out: "Signed out"
   layouts:
     application:
+      home: "Home"
+      repositories: "Repositories"
       logout: "Logout"
       sign_in: "Sign in with %{provider}"
       all_rights: "All rights reserved"
+  check_mailer:
+    failed_check:
+      subject: "Repository check %{repository} failed"
+      title: "Repository check failed"
+      greeting: "Hello, %{nickname}!"
+      repository: "Repository: %{name}"
+      commit_id: "Commit ID: %{commit_id}"
+      failed: "Failed to execute repository check."
+      offense_count: "Offense Count: %{count}"
+      view_results: "View Check Results"
+      results: "Check Results:"

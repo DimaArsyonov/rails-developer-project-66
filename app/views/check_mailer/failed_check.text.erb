@@ -1,15 +1,15 @@
-Проверка репозитория не пройдена
+<%= t('.title') %>
 
-Здравствуйте, <%= @user.nickname %>!
+<%= t('.greeting', nickname: @user.nickname) %>
 
-Репозиторий: <%= @repository.full_name %>
-ID коммита: <%= @check.commit_id %>
+<%= t('.repository', name: @repository.full_name) %>
+<%= t('.commit_id', commit_id: @check.commit_id) %>
 
 <% if @check.failed? %>
-Не удалось выполнить проверку репозитория.
+<%= t('.failed') %>
 <% else %>
-Количество замечаний: <%= @check.offense_count %>
+<%= t('.offense_count', count: @check.offense_count) %>
 <% end %>
 
-Результаты проверки:
+<%= t('.results') %>
 <%= @check_url %>

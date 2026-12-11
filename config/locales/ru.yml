@@ -23,6 +23,35 @@ ru:
     repositories:
       index:
         must_be_logged_in: "Вы должны войти, чтобы просматривать репозитории"
+        title: "Репозитории"
+        add: "Добавить"
+        empty: "Репозитории пока не добавлены."
+      new:
+        title: "Добавить репозиторий"
+        repository: "Репозиторий"
+        submit: "Cоздать репозиторий"
+      show:
+        check: "Проверить"
+        name: "Название:"
+        language: "Язык:"
+        checks: "Проверки"
+        status: "Статус"
+        commit_id: "ID коммита"
+        passed: "Проверка пройдена?"
+        created_at: "Дата создания"
+        empty: "Проверок пока нет."
+      checks:
+        show:
+          back: "Перейти к репозиторию"
+          title: "Проверка #%{id}"
+          created_at: "Дата создания"
+          status: "Статус"
+          passed: "Проверка пройдена"
+          offense_count: "Количество замечаний"
+          commit_id: "ID коммита"
+          message: "Сообщение"
+          rule_id: "Идентификатор правила"
+          location: "Строка и символ"
     welcome:
       index:
         hello_from_hexlet: "Привет от Хекслета!"
@@ -31,11 +60,24 @@ ru:
         analyzer_description: "Проект, который помогает автоматически следить за качеством репозиториев на Github. Он отслеживает изменения и прогоняет их через встроенные анализаторы. Затем формирует отчеты и отправляет их пользователю."
         analyzer_link: "Узнать больше"
     auth:
-      signed_in: "Вход выполнен с помощью"
+      signed_in: "Вход выполнен с помощью %{provider}!"
       sign_in_failed: "Не удалось войти"
       signed_out: "Выход выполнен"
   layouts:
     application:
+      home: "Главная"
+      repositories: "Репозитории"
       logout: "Выйти"
       sign_in: "Войти с помощью %{provider}"
       all_rights: "Все права защищены"
+  check_mailer:
+    failed_check:
+      subject: "Проверка репозитория %{repository} не пройдена"
+      title: "Проверка репозитория не пройдена"
+      greeting: "Здравствуйте, %{nickname}!"
+      repository: "Репозиторий: %{name}"
+      commit_id: "ID коммита: %{commit_id}"
+      failed: "Не удалось выполнить проверку репозитория."
+      offense_count: "Количество замечаний: %{count}"
+      view_results: "Посмотреть результаты проверки"
+      results: "Результаты проверки:"

@@ -1,12 +1,12 @@
 <main class="flex-shrink-0">
   <div class="container mx-auto mt-12 px-4">
     <div class="rounded-lg border border-gray-200 bg-white p-6 shadow">
-      <%= link_to 'Перейти к репозиторию',
+      <%= link_to t('.back'),
                   repository_path(@repository),
                   class: 'inline-block rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700' %>
 
       <h1 class="mt-5 text-3xl font-bold">
-        Проверка #<%= @check.id %>
+        <%= t('.title', id: @check.id) %>
       </h1>
 
       <div class="mt-5">
@@ -14,7 +14,7 @@
           <tbody>
             <tr class="border-b border-gray-200">
               <th class="w-1/2 py-3 font-semibold">
-                Дата создания
+                <%= t('.created_at') %>
               </th>
               <td class="py-3">
                 <%= l(@check.created_at, format: :long) %>
@@ -23,7 +23,7 @@
 
             <tr class="border-b border-gray-200">
               <th class="py-3 font-semibold">
-                Статус
+                <%= t('.status') %>
               </th>
               <td class="py-3">
                 <%= t("repository_checks.states.#{@check.aasm_state}") %>
@@ -32,7 +32,7 @@
 
             <tr class="border-b border-gray-200">
               <th class="py-3 font-semibold">
-                Проверка пройдена
+                <%= t('.passed') %>
               </th>
               <td class="py-3">
                 <%= @check.passed %>
@@ -41,7 +41,7 @@
 
             <tr class="border-b border-gray-200">
               <th class="py-3 font-semibold">
-                Количество замечаний
+                <%= t('.offense_count') %>
               </th>
               <td class="py-3">
                 <%= @check.offense_count %>
@@ -50,7 +50,7 @@
 
             <tr class="border-b border-gray-200">
               <th class="py-3 font-semibold">
-                ID коммита
+                <%= t('.commit_id') %>
               </th>
               <td class="py-3">
                 <%= @check.commit_id %>
@@ -66,15 +66,15 @@
             <thead>
               <tr class="border-b border-gray-200">
                 <th class="w-5/12 py-3 font-semibold">
-                  Сообщение
+                  <%= t('.message') %>
                 </th>
 
                 <th class="w-4/12 py-3 font-semibold">
-                  Идентификатор правила
+                  <%= t('.rule_id') %>
                 </th>
 
                 <th class="w-3/12 py-3 font-semibold">
-                  Строка и символ
+                  <%= t('.location') %>
                 </th>
               </tr>
             </thead>

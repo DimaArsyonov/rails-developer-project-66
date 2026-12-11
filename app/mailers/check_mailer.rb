@@ -16,7 +16,10 @@ class CheckMailer < ApplicationMailer
 
     mail(
       to: @user.email,
-      subject: "Проверка репозитория #{@repository.full_name} не пройдена"
+      subject: I18n.t(
+        'check_mailer.failed_check.subject',
+        repository: @repository.full_name
+      )
     )
   end
 end
