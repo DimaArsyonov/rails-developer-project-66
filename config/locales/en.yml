@@ -24,6 +24,8 @@ en:
       index:
         must_be_logged_in: "You must be logged in to view repositories"
         title: "Repositories"
+        name: "Name"
+        language: "Language"
         add: "Add"
         empty: "No repositories added yet."
       new:
