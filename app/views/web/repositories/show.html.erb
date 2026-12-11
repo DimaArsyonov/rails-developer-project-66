@@ -5,9 +5,9 @@
         <%= @repository.full_name %>
       </h1>
 
-      <%= button_to t('.check'),
+      <%= link_to t('.check'),
               repository_checks_path(@repository),
-              method: :post,
+              data: { turbo_method: :post },
               class: 'cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700' %>
 
       <div class="space-y-3">
