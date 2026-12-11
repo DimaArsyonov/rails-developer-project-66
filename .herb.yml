@@ -87,7 +87,7 @@ linter:
   #       - 'app/views/admin/**/*'
 
 formatter:
-  enabled: false
+  enabled: true
   indentWidth: 2
   indentStyle: space
   maxLineLength: 80
